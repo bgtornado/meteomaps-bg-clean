@@ -3,260 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>meteomaps.bg – Бури, метеорологични истории и моделни симулации</title>
-  <meta name="description" content="meteomaps.bg – истории и снимки от преследване на бури, интересни метеорологични обстановки и избрани моделни симулации.">
+  <meta name="theme-color" content="#071322">
+  <title>Meteomaps.bg | ICON-HD 2.46 km – Метеорологични решения за бизнеса</title>
+  <meta name="description" content="ICON-HD 2.46 km – високорезолюционно атмосферно моделиране за България. Специализирани прогнозни карти, моделни данни и метеорологични продукти за бизнеса.">
+  <link rel="canonical" href="https://meteomaps.bg/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Meteomaps.bg | ICON-HD 2.46 km">
+  <meta property="og:description" content="Времето в детайли. Високорезолюционни метеорологични решения за бизнеса.">
+  <meta property="og:url" content="https://meteomaps.bg/">
+  <meta property="og:image" content="https://meteomaps.bg/icon_bg_accum_precip_096h.png">
   <style>
-    :root{
-      --bg:#050816;
-      --accent:#3ba9ff;
-      --accent2:#8a5cff;
-      --accent3:#ff7bd1;
-      --text:#f5f5f7;
-      --text-muted:#b3b7c5;
-      --card-bg:#0d1225;
-      --border-subtle:rgba(255,255,255,.08);
-      --shadow-soft:0 22px 45px rgba(0,0,0,.55);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      min-height:100vh;
-      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      background:
-        radial-gradient(circle at 20% 0%,rgba(59,169,255,.18),transparent 34%),
-        radial-gradient(circle at 80% 8%,rgba(138,92,255,.14),transparent 30%),
-        radial-gradient(circle at top,#102853 0,#050816 55%);
-      color:var(--text);
-    }
-    a{color:inherit;text-decoration:none}
-    header{
-      position:sticky; top:0; z-index:20;
-      backdrop-filter:blur(18px);
-      background:linear-gradient(to bottom,rgba(5,8,22,.98),rgba(5,8,22,.86));
-      border-bottom:1px solid var(--border-subtle);
-    }
-    .nav{
-      max-width:1200px; margin:0 auto; padding:12px 18px;
-      display:flex; align-items:center; justify-content:space-between; gap:18px;
-    }
-    .logo{display:flex;align-items:center;gap:10px;min-width:0}
-    .logo-icon{
-      width:36px;height:36px;border-radius:40%;
-      background:radial-gradient(circle,#53c5ff,#1b75ff 55%,#0b1738);
-      display:flex;align-items:center;justify-content:center;
-      color:#fff;font-weight:900;font-size:16px;
-      box-shadow:0 0 22px rgba(59,169,255,.75);flex:0 0 auto;
-    }
-    .logo-text-main{font-weight:900;font-size:18px;letter-spacing:.2px}
-    .logo-text-sub{
-      margin-top:2px;font-size:12px;font-weight:900;letter-spacing:.25px;
-      background:linear-gradient(90deg,#73e0ff,#3ba9ff,#8a5cff,#ff7bd1);
-      -webkit-background-clip:text;color:transparent;white-space:nowrap;
-    }
-    .nav-links{
-      display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap;
-      color:var(--text-muted);font-weight:700;font-size:14px;
-    }
-    .nav-links a:hover{color:var(--text)}
-    main{
-      width:min(1200px,calc(100% - 36px));
-      margin:0 auto;padding:56px 0 72px;
-    }
-    .hero{
-      border:1px solid rgba(115,224,255,.24);
-      border-radius:26px;
-      background:
-        linear-gradient(135deg,rgba(59,169,255,.12),rgba(138,92,255,.10) 55%,rgba(255,123,209,.08)),
-        rgba(13,18,37,.94);
-      box-shadow:var(--shadow-soft);
-      padding:38px 34px;
-      overflow:hidden;
-      position:relative;
-    }
-    .hero::after{
-      content:"";
-      position:absolute;
-      width:320px;
-      height:320px;
-      border-radius:50%;
-      right:-120px;
-      top:-160px;
-      background:radial-gradient(circle,rgba(59,169,255,.18),transparent 66%);
-      pointer-events:none;
-    }
-    .hero > *{
-      position:relative;
-      z-index:1;
-    }
-
-    .teaser-image{
-      margin-top:22px;
-      border-radius:24px;
-      overflow:hidden;
-      border:1px solid rgba(115,224,255,.22);
-      background:#070b18;
-      box-shadow:0 22px 45px rgba(0,0,0,.48);
-    }
-
-    .teaser-image img{
-      display:block;
-      width:100%;
-      height:auto;
-    }
-    .eyebrow{
-      color:#ffd36b;font-size:14px;font-weight:900;letter-spacing:.08em;
-      text-transform:uppercase;margin-bottom:10px;
-    }
-    h1{margin:0;font-size:clamp(28px,5vw,48px);line-height:1.07;letter-spacing:-.02em}
-    .lead{margin:22px 0 0;max-width:940px;color:#eef2ff;font-size:18px;line-height:1.65}
-    .lead p{margin:0 0 14px}
-    .lead p:last-child{margin-bottom:0}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-    .btn{
-      display:inline-flex;align-items:center;justify-content:center;min-height:44px;
-      padding:10px 16px;border-radius:999px;font-weight:900;
-      border:1px solid rgba(255,255,255,.14);
-    }
-    .btn-primary{
-      background:linear-gradient(90deg,#ff2d2d,#d40000);color:#fff;
-      box-shadow:0 10px 28px rgba(255,0,0,.18);
-    }
-    .btn-secondary{background:rgba(255,255,255,.05);color:#eaf2ff}
-    .section{
-      margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:18px;
-    }
-    .card{
-      background:var(--card-bg);border-radius:18px;padding:22px;
-      border:1px solid var(--border-subtle);
-      box-shadow:0 12px 26px rgba(0,0,0,.30);
-    }
-    .card h2{margin:0 0 10px;font-size:19px}
-    .card p{margin:0;color:#e7ebff;font-size:15px;line-height:1.6}
-    .contact a{color:#73e0ff;text-decoration:underline;text-underline-offset:3px}
-
-    .latest-video{
-      margin-top:22px;
-      background:var(--card-bg);
-      border:1px solid var(--border-subtle);
-      border-radius:20px;
-      padding:18px;
-      box-shadow:0 16px 34px rgba(0,0,0,.34);
-    }
-
-    .latest-video h2{
-      margin:0 0 12px;
-      font-size:20px;
-    }
-
-    .video-frame{
-      position:relative;
-      width:100%;
-      aspect-ratio:16/9;
-      overflow:hidden;
-      border-radius:16px;
-      background:#050816;
-      border:1px solid rgba(255,255,255,.08);
-    }
-
-    .video-frame iframe{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
-      border:0;
-    }
-
-    .video-note{
-      margin:12px 2px 0;
-      color:var(--text-muted);
-      font-size:13px;
-      line-height:1.5;
-    }
-
-    .video-title{
-      margin:12px 2px 0;
-      color:#f4f7ff;
-      font-size:16px;
-      line-height:1.45;
-      font-weight:800;
-    }
-
-    .map-order{
-      margin-top:18px;
-      padding:16px 18px;
-      border-radius:16px;
-      border:1px solid rgba(115,224,255,.30);
-      background:linear-gradient(90deg,rgba(59,169,255,.11),rgba(138,92,255,.09));
-      color:#eef4ff;
-      font-size:15px;
-      line-height:1.6;
-    }
-
-    .map-order a{
-      color:#73e0ff;
-      text-decoration:underline;
-      text-underline-offset:3px;
-      font-weight:900;
-    }
-
-    footer{border-top:1px solid var(--border-subtle);color:var(--text-muted)}
-    .footer-inner{
-      max-width:1200px;margin:0 auto;padding:18px;font-size:12px;
-      display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-    }
-    @media (max-width:760px){
-      .nav{align-items:flex-start;flex-direction:column}
-      .nav-links{justify-content:flex-start;gap:12px}
-      main{width:min(100% - 24px,1200px);padding-top:28px}
-      .hero{padding:26px 20px}
-      .teaser-image{margin-top:16px;border-radius:18px}
-      .lead{font-size:16px}
-      .section{grid-template-columns:1fr}
-    }
+    :root{color-scheme:dark;--bg:#071322;--panel:#0e2032;--panel2:#0b1a2a;--text:#f2f7fc;--muted:#a9bccf;--accent:#65d9ee;--border:#263e51;--max:1180px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55;background:radial-gradient(ellipse at 75% 0%,#15334a 0,transparent 42%),var(--bg)}
+    a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button{font:inherit}img{max-width:100%}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.16;letter-spacing:-.025em}p{color:var(--muted)}
+    .wrap{width:min(var(--max),calc(100% - 64px));margin-inline:auto}.skip{position:absolute;left:12px;top:-100px;background:white;color:#071322;padding:10px;z-index:100}.skip:focus{top:12px}
+    header{position:sticky;top:0;z-index:20;background:rgba(7,19,34,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:26px}.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}.mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #388ba4;border-radius:12px;background:linear-gradient(140deg,#163d52,#0e2436);color:var(--accent);font-weight:850;font-size:23px}.brand-name{font-size:21px;font-weight:780;letter-spacing:-.5px;line-height:1.1}.brand-sub{display:block;color:var(--muted);font-size:11px;letter-spacing:.07em;margin-top:4px}.nav-links{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--muted);font-weight:600}.nav-links a:hover{color:var(--accent)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;font-weight:730;font-size:15px;border-radius:8px;border:1px solid transparent;transition:background .18s,transform .18s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--accent);color:#08202c}.btn-primary:hover{background:#a0eafa}.btn-secondary{border-color:#3b596c;background:#102234;color:var(--text)}.btn-secondary:hover{background:#18374b}.nav .btn{min-height:40px;padding:8px 15px;font-size:13px}
+    main{padding-bottom:64px}.hero{padding:65px 0 42px;display:grid;grid-template-columns:1.45fr 1fr;gap:50px;align-items:center}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:12px;letter-spacing:.115em;text-transform:uppercase;font-weight:760;margin-bottom:15px}.eyebrow::before{content:"";width:24px;height:2px;background:var(--accent)}.hero h1{font-size:clamp(47px,7vw,83px);font-weight:800;letter-spacing:-.065em;line-height:.98}.hero h1 span{display:block;color:var(--accent);font-size:.77em;margin-top:9px;letter-spacing:-.045em}.hero h2{font-size:clamp(22px,2.4vw,31px);font-weight:650;margin-top:24px;max-width:630px}.hero p{font-size:17px;max-width:650px;margin-top:14px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.specs{border:1px solid var(--border);border-radius:16px;background:linear-gradient(150deg,#112c40,#0c1d2e);padding:26px 28px}.specs-heading{font-size:11px;font-weight:760;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}.spec-main strong{font-size:clamp(54px,7vw,84px);font-weight:790;letter-spacing:-.07em;line-height:1;display:block}.spec-main strong small{font-size:.4em;letter-spacing:-.03em;color:var(--accent)}.spec-main span,.spec span{display:block;font-size:13px;color:var(--muted);margin-top:7px}.spec-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;border-top:1px solid var(--border);margin-top:24px;padding-top:22px}.spec strong{font-size:31px;letter-spacing:-.04em;line-height:1}.spec-foot{border-top:1px solid var(--border);padding-top:17px;margin-top:23px;font-size:12px;color:var(--muted);display:flex;gap:9px;align-items:center}.spec-foot i{width:8px;height:8px;background:var(--accent);border-radius:50%;flex:none}
+    .case{background:var(--panel2);border:1px solid var(--border);border-radius:18px;overflow:hidden}.case-head{padding:26px 30px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}.case-head h2{font-size:clamp(24px,3vw,34px);max-width:800px}.case-head p{margin-top:8px;font-size:14px}.case-label{color:var(--accent);font-size:11px;letter-spacing:.1em;font-weight:740;text-transform:uppercase;margin-bottom:9px}.case-number{border-left:1px solid var(--border);padding-left:24px;min-width:180px}.case-number strong{display:block;font-size:40px;line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--accent)}.case-number span{display:block;font-size:12px;color:var(--muted);margin-top:8px}.map-wrap{padding:0 12px}.map-wrap a{display:block;background:white;border-radius:9px;overflow:hidden}.map-wrap img{display:block;width:100%;height:auto}.case-caption{padding:15px 28px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.case-caption a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.case-detail{padding:22px 30px 26px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:32px}.case-detail h3{font-size:17px;margin-bottom:8px;color:var(--text)}.case-detail p{font-size:15px}.source{font-size:12px!important;margin-top:12px}.source a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .section{margin-top:66px}.section-title{font-size:clamp(27px,3.8vw,40px);margin-bottom:13px;max-width:850px}.section-intro{max-width:780px;font-size:16px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}.card{padding:25px;border:1px solid var(--border);border-radius:12px;background:var(--panel2)}.card-index{display:block;color:var(--accent);font-size:12px;letter-spacing:.09em;font-weight:800;margin-bottom:20px}.card h3{font-size:21px;margin-bottom:10px}.card p{font-size:14px}.sector-line{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.sector-line span{border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:13px;color:#c5d5e5;background:#0d1f30}.tech{display:grid;grid-template-columns:1fr 1fr;gap:32px;background:linear-gradient(130deg,#112c40,#0b1b2b);border:1px solid var(--border);border-radius:15px;padding:32px}.tech h2{font-size:30px;margin-bottom:14px}.tech p{font-size:15px}.tech dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:17px 24px}.tech dt{font-size:12px;color:var(--muted)}.tech dd{margin:3px 0 0;font-weight:680;font-size:17px}.contact-box{display:flex;justify-content:space-between;gap:28px;align-items:center;background:linear-gradient(120deg,#14394b,#0d2436);border:1px solid #34657b;border-radius:15px;padding:34px}.contact-box h2{font-size:clamp(26px,3.3vw,38px);max-width:730px;margin-bottom:12px}.contact-box p{font-size:16px;max-width:680px}.contact-actions{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:10px}.contact-actions>a:not(.btn){color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+    .latest-video{margin-top:48px;padding:25px;background:var(--panel2);border:1px solid var(--border);border-radius:14px}.latest-video h2{margin:0 0 16px;font-size:23px}.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#050816;border:1px solid var(--border)}.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-note{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.5}.video-title{margin:14px 0 0;color:var(--text);font-size:16px;font-weight:750}
+    footer{border-top:1px solid var(--border);background:#06101e}.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0;color:var(--muted);font-size:12px}.footer-inner a:hover{color:var(--accent)}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-note{max-width:800px}
+    @media(max-width:850px){.wrap{width:calc(100% - 40px)}.nav{gap:16px}.nav-links{gap:14px}.nav-links>a:not(.btn){font-size:13px}.hero{gap:26px;padding-top:45px}.specs{padding:22px}.cards{gap:10px}.card{padding:19px}.contact-box{align-items:flex-start;flex-direction:column}.contact-actions{align-items:flex-start}.tech{gap:24px}}
+    @media(max-width:650px){html{scroll-padding-top:128px}.wrap{width:calc(100% - 30px)}.nav{flex-wrap:wrap;gap:10px;padding-block:12px}.nav-links{width:100%;justify-content:space-between;gap:8px}.brand-name{font-size:19px}.brand-sub{font-size:10px}.mark{width:36px;height:36px}.nav .btn{padding:7px 10px;min-height:36px}.hero{grid-template-columns:1fr;padding:38px 0 24px;gap:24px}.hero h1{font-size:59px}.hero h2{margin-top:20px}.hero p{font-size:16px}.specs{padding:20px}.spec-main strong{font-size:62px}.spec-row{margin-top:17px;padding-top:17px}.spec-foot{margin-top:17px;padding-top:14px}.case-head{grid-template-columns:1fr;padding:22px 18px;gap:17px}.case-number{border-left:none;border-top:1px solid var(--border);padding:14px 0 0;display:flex;align-items:center;gap:12px}.case-number strong{font-size:34px}.case-number span{margin:0;max-width:150px}.map-wrap{padding:0 6px}.case-caption{padding:12px 15px}.case-detail{grid-template-columns:1fr;padding:18px;gap:18px}.section{margin-top:42px}.cards{grid-template-columns:1fr;gap:12px}.card-index{margin-bottom:13px}.tech{grid-template-columns:1fr;padding:23px;gap:23px}.contact-box{padding:24px;gap:20px}.latest-video{padding:14px;margin-top:35px}.latest-video h2{font-size:20px}.footer-inner{padding:20px 0}.btn{font-size:14px;padding-inline:15px}main{padding-bottom:40px}}
+    @media(max-width:360px){.hero h1{font-size:49px}.nav-links{flex-wrap:wrap}.actions{flex-direction:column;align-items:stretch}.spec strong{font-size:26px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
   </style>
 </head>
 <body>
-
-<header>
-  <div class="nav">
-    <a href="#top" class="logo" aria-label="meteomaps.bg">
-      <div class="logo-icon">M</div>
-      <div>
-        <div class="logo-text-main">meteomaps.bg</div>
-        <div class="logo-text-sub">Карти, бури и метеорологични истории</div>
-      </div>
-    </a>
-
-    <nav class="nav-links" aria-label="Основна навигация">
-      <a href="#top">Начало</a>
-      <a href="#about">За сайта</a>
-      <a href="#contact">Контакт</a>
-      <a href="https://www.youtube.com/@supercell7" target="_blank" rel="noopener">YouTube</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <div class="eyebrow">🔧 Предстои обновяване на Meteomaps</div>
-    <h1>Нов формат за meteomaps.bg</h1>
-
-    <div class="lead">
-      <p>Сайтът е в процес на преструктуриране. Автоматичните обновявания на моделните карти и метеограмите са преустановени.</p>
-      <p>Предстои нов формат с истории и снимки от преследване на бури, интересни метеорологични обстановки и съдържание от YouTube канала.</p>
-      <p>Карти с висока резолюция от <strong>ALADIN</strong> и <strong>GFS WRF</strong> ще бъдат публикувани само при интересни метеорологични ситуации – в YouTube видеа и публикации.</p>
+<a class="skip" href="#top">Към съдържанието</a>
+<header><div class="wrap nav">
+  <a class="brand" href="#top" aria-label="Meteomaps.bg – начало"><span class="mark" aria-hidden="true">M</span><span><span class="brand-name">Meteomaps.bg</span><span class="brand-sub">HIGH-RESOLUTION WEATHER INTELLIGENCE</span></span></a>
+  <nav class="nav-links" aria-label="Основна навигация"><a href="#case-study">Пример</a><a href="#products">За бизнеса</a><a href="#technology">Моделът</a><a class="btn btn-primary" href="#contact">Контакт ↗</a></nav>
+</div></header>
+<main id="top" class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div><div class="eyebrow">Високорезолюционно атмосферно моделиране</div>
+      <h1 id="hero-title">ICON-HD <span>2.46 km</span></h1>
+      <h2>Времето в детайли. Прогнозни решения за бизнеса.</h2>
+      <p>Регионална конфигурация на числения модел ICON, създадена за детайлно прогнозиране на метеорологичните процеси над България. От локални интензивни валежи до сложни зимни обстановки.</p>
+      <div class="actions"><a class="btn btn-primary" href="#contact">Заявете бизнес оферта ↗</a><a class="btn btn-secondary" href="#case-study">Вижте пример ↓</a></div>
     </div>
-
-    <div class="actions">
-      <a class="btn btn-primary" href="https://www.youtube.com/@supercell7" target="_blank" rel="noopener">▶ Отвори YouTube канала</a>
-    </div>
+    <aside class="specs" aria-label="Основни технически характеристики">
+      <div class="specs-heading">Meteomaps.bg | ICON-HD</div>
+      <div class="spec-main"><strong>2.46 <small>km</small></strong><span>Хоризонтална резолюция</span></div>
+      <div class="spec-row"><div class="spec"><strong>50</strong><span>Вертикални нива</span></div><div class="spec"><strong>80 716</strong><span>Изчислителни клетки</span></div></div>
+      <div class="spec-foot"><i aria-hidden="true"></i> България и съседни райони</div>
+    </aside>
   </section>
-
-  <div class="teaser-image" aria-label="Преследване на буря">
-    <img src="supercell.png" alt="Преследване на суперклетъчна буря в България">
-  </div>
-
+  <section id="case-study" class="case" aria-labelledby="case-title">
+    <div class="case-head"><div><div class="case-label">Избран прогнозен пример / 01</div><h2 id="case-title">Екстремни валежи край Шабла</h2><p>1–5 ноември 2026 г. · Североизточна България</p></div><div class="case-number"><strong>≈300</strong><span>л/м² локално, по данни от района</span></div></div>
+    <figure><div class="map-wrap"><a href="icon_bg_accum_precip_096h.png" target="_blank" rel="noopener" aria-label="Отвори оригиналната прогнозна карта в пълен размер"><img src="icon_bg_accum_precip_096h.png" width="2048" height="1104" alt="Прогноза на ICON-HD за 96-часови акумулирани валежи до 5 ноември, 06 UTC, с локален максимум в крайния североизток на България." fetchpriority="high"></a></div><figcaption class="case-caption"><span>Meteomaps.bg | ICON-HD · 96-часова сума на валежите · Валидна до 05.11.2026, 06 UTC</span><a href="icon_bg_accum_precip_096h.png" target="_blank" rel="noopener">Карта в пълен размер ↗</a></figcaption></figure>
+    <div class="case-detail"><div><h3>Какво показва прогнозата</h3><p>Моделът очертава отчетлив локален максимум на валежите в района на Шабла и прилежащото Черноморие, с прогнозни количества от порядъка на 300 л/м² и повече в отделни клетки.</p></div><div><h3>Какво се случи в действителност</h3><p>На 3 ноември в община Шабла е обявено бедствено положение след интензивни валежи и наводнения. В района на Шабла и Камен бряг са съобщени локални количества около 300 л/м².</p><p class="source">Източници: <a href="https://www.bnrnews.bg/varna/post/552925/bedstveno-polozhenie-v-shabla-sled-nad-150-litra-dazhd-na-kvadraten-metar" target="_blank" rel="noopener">БНР</a> · <a href="https://www.iskra.bg/navodneniya-kray-shabla-i-kamen-bryag-sled-300-l-kv-m-dazhd/" target="_blank" rel="noopener">Iskra.bg</a>. Подбран прогнозен пример, а не обобщена статистическа оценка на точността.</p></div></div>
+  </section>
+  <section class="section" id="products" aria-labelledby="products-title"><div class="eyebrow">Професионални решения</div><h2 class="section-title" id="products-title">Метеорологична информация, съобразена с вашия бизнес</h2><p class="section-intro">Предлагаме специализирани прогнозни продукти според конкретните нужди на клиента – от готови карти до моделни данни за определен район или обект.</p>
+    <div class="cards"><article class="card"><span class="card-index">01 / ПРОГНОЗНИ КАРТИ</span><h3>Детайлни визуализации</h3><p>Валежи, снеговалежи, снежна покривка, температури, вятър, облачност и конвективни параметри. Карти за избрани райони и формати, подходящи за публикации.</p></article><article class="card"><span class="card-index">02 / МОДЕЛНИ ДАННИ</span><h3>Информация за конкретни локации</h3><p>Извличане на прогнозни параметри от числените симулации за конкретни точки и области. Форматът и периодът на доставка се уточняват според проекта.</p></article><article class="card"><span class="card-index">03 / БИЗНЕС РЕШЕНИЯ</span><h3>Специализирани прогнозни продукти</h3><p>Достъп до високорезолюционни прогнозни карти и моделни данни с възможност за избор на метеорологични параметри и прогностичен хоризонт според нуждите на вашия бизнес.</p></article></div>
+    <div class="sector-line" aria-label="Потенциални приложения"><span>Медии и информационни платформи</span><span>Земеделие</span><span>Енергетика</span><span>Транспорт и логистика</span><span>Туризъм</span></div>
+  </section>
+  <section class="section tech" id="technology"><div><div class="eyebrow">Технологията</div><h2>Високорезолюционен регионален ICON</h2><p>ICON-HD е регионална конфигурация на атмосферния модел ICON с изчислителен домейн, обхващащ България и съседни райони. Високата резолюция позволява по-детайлно представяне на релефа и локалните атмосферни процеси. Моделът се развива и верифицира спрямо реални наблюдения.</p></div><dl><div><dt>Числен модел</dt><dd>ICON 2026.04</dd></div><div><dt>Мрежа</dt><dd>R02B10</dd></div><div><dt>Резолюция</dt><dd>2.46 km</dd></div><div><dt>Вертикални нива</dt><dd>50</dd></div></dl></section>
+  <section class="section contact-box" id="contact"><div><div class="eyebrow">Бизнес запитвания</div><h2>Нека обсъдим вашия проект.</h2><p>За достъп до пълния набор прогнозни продукти, карти, моделни данни и партньорства се свържете с нас. Обхватът, честотата на обновяване и условията на доставка се договарят индивидуално.</p></div><div class="contact-actions"><a class="btn btn-primary" href="mailto:skyreader@abv.bg?subject=ICON-HD%20-%20business%20inquiry">Изпратете запитване ↗</a><a href="mailto:skyreader@abv.bg">skyreader@abv.bg</a></div></section>
   <section class="latest-video" id="latest-video">
     <h2>🎥 Последно видео в YouTube</h2>
 
@@ -279,44 +84,8 @@
          style="color:#73e0ff;text-decoration:underline">Отвори канала</a>
     </p>
   </section>
-
-  <section class="section" id="about">
-    <div class="card">
-      <h2>🌩️ Новата посока</h2>
-      <p>Meteomaps ще се развива като авторски метеорологичен сайт с истории от преследване на бури, снимки, интересни атмосферни явления и избрани високорезолюционни моделни симулации.</p>
-    </div>
-
-    <div class="card">
-      <h2>🗺️ Моделни карти</h2>
-      <p>Няма да се публикуват постоянни автоматични рънове. Подбрани карти от ALADIN и GFS WRF ще се използват при интересни обстановки и ще бъдат представяни основно в YouTube видеа и публикации.</p>
-    </div>
-  </section>
-
-  <div class="map-order">
-    🛰️ При интерес към <strong>карти с висока резолюция за конкретен район или метеорологична обстановка</strong>, пишете на
-    <a href="mailto:skyreader@abv.bg">skyreader@abv.bg</a>.
-  </div>
-
-  <section class="section" id="contact">
-    <div class="card contact">
-      <h2>📧 Контакт</h2>
-      <p>Имейл: <a href="mailto:skyreader@abv.bg">skyreader@abv.bg</a></p>
-    </div>
-
-    <div class="card contact">
-      <h2>▶ YouTube</h2>
-      <p><a href="https://www.youtube.com/@supercell7" target="_blank" rel="noopener">youtube.com/@supercell7</a></p>
-    </div>
-  </section>
 </main>
-
-<footer>
-  <div class="footer-inner">
-    <span>© <span id="year"></span> meteomaps.bg</span>
-    <a href="#top">Начало</a>
-  </div>
-</footer>
-
+<footer><div class="wrap footer-inner"><div><strong>Meteomaps.bg | ICON-HD 2.46 km</strong><br>© <span id="year"></span> Meteomaps.bg</div><div class="footer-links"><a href="privacy.html">Поверителност</a><a href="https://www.youtube.com/@supercell7" target="_blank" rel="noopener">YouTube</a><a href="#top">Начало ↑</a></div><p class="footer-note">ICON-HD е регионална конфигурация на модела ICON. Представените карти са моделни прогнози, а не официални предупреждения за опасно време.</p></div></footer>
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -358,6 +127,5 @@
 
   loadLatestYouTubeVideo();
 </script>
-
 </body>
 </html>
