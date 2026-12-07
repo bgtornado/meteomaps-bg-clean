@@ -28,13 +28,29 @@
     @media(max-width:650px){html{scroll-padding-top:128px}.wrap{width:calc(100% - 30px)}.nav{flex-wrap:wrap;gap:10px;padding-block:12px}.nav-links{width:100%;justify-content:space-between;gap:8px}.brand-name{font-size:19px}.brand-sub{font-size:10px}.mark{width:36px;height:36px}.nav .btn{padding:7px 10px;min-height:36px}.hero{grid-template-columns:1fr;padding:38px 0 24px;gap:24px}.hero h1{font-size:59px}.hero h2{margin-top:20px}.hero p{font-size:16px}.specs{padding:20px}.spec-main strong{font-size:62px}.spec-row{margin-top:17px;padding-top:17px}.spec-foot{margin-top:17px;padding-top:14px}.case-head{grid-template-columns:1fr;padding:22px 18px;gap:17px}.case-number{border-left:none;border-top:1px solid var(--border);padding:14px 0 0;display:flex;align-items:center;gap:12px}.case-number strong{font-size:34px}.case-number span{margin:0;max-width:150px}.map-wrap{padding:0 6px}.case-caption{padding:12px 15px}.case-detail{grid-template-columns:1fr;padding:18px;gap:18px}.section{margin-top:42px}.cards{grid-template-columns:1fr;gap:12px}.card-index{margin-bottom:13px}.tech{grid-template-columns:1fr;padding:23px;gap:23px}.contact-box{padding:24px;gap:20px}.latest-video{padding:14px;margin-top:35px}.latest-video h2{font-size:20px}.footer-inner{padding:20px 0}.btn{font-size:14px;padding-inline:15px}main{padding-bottom:40px}}
     @media(max-width:360px){.hero h1{font-size:49px}.nav-links{flex-wrap:wrap}.actions{flex-direction:column;align-items:stretch}.spec strong{font-size:26px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+
+    /* Public temperature viewer */
+    .temperature-viewer{margin:0 0 42px;border:1px solid var(--border);border-radius:18px;background:var(--panel2);overflow:hidden}
+    .tv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:26px 30px 20px}
+    .tv-head h2{font-size:clamp(25px,3vw,34px)}.tv-head p{margin-top:8px;font-size:14px}
+    .tv-badge{flex:none;color:var(--accent);border:1px solid #34657b;background:#102e40;border-radius:6px;padding:7px 11px;font-size:12px;font-weight:750}
+    .tv-panel{padding:0 12px 12px}.tv-stage{border:1px solid var(--border);border-radius:9px;overflow:hidden;background:#081624;min-width:0}
+    .tv-stage a{display:block;background:white}.tv-stage img{width:100%;height:auto;display:block}
+    .tv-empty{min-height:180px;padding:32px 18px;display:grid;place-content:center;text-align:center;gap:9px;color:var(--muted);font-size:14px}.tv-empty strong{color:var(--text);font-size:17px}
+    .tv-controls{padding:16px 16px 5px}.tv-time-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tv-time{font-size:18px;font-weight:750;color:var(--text)}.tv-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .tv-controls input[type=range]{display:block;width:100%;margin:0;accent-color:var(--accent);height:30px;cursor:pointer}.tv-range-labels{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin:2px 0 14px}
+    .tv-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tv-button{border:1px solid #3b596c;border-radius:7px;min-height:44px;min-width:46px;padding:8px 13px;background:#102234;color:var(--text);font-weight:700;cursor:pointer}.tv-button:hover:not(:disabled){background:#18374b}.tv-button:disabled{opacity:.42;cursor:default}.tv-button:focus-visible,.tv-controls input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.tv-play{background:var(--accent);color:#08202c;border-color:var(--accent);min-width:132px}.tv-play:hover:not(:disabled){background:#a0eafa}.tv-open{color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px;margin-left:auto;padding:8px 0}
+    .tv-status{min-height:1.55em;font-size:13px;color:var(--muted);margin:8px 16px 0}.tv-controls[hidden]+.tv-status:empty{display:none}.tv-meta{font-size:12px;color:var(--muted);padding:10px 16px 4px;line-height:1.6}.tv-business{border-top:1px solid var(--border);padding:18px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px}.tv-business p{font-size:14px}.tv-business a{color:var(--accent);font-weight:750;white-space:nowrap;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+    .temperature-viewer [hidden]{display:none!important}
+    @media(max-width:850px){.nav-links{flex-wrap:wrap;justify-content:flex-end;gap:9px 14px}}
+    @media(max-width:650px){.nav-links{justify-content:space-between;gap:8px 12px}.temperature-viewer{margin-bottom:30px}.tv-head{padding:20px 17px 16px;flex-wrap:wrap;gap:12px}.tv-panel{padding:0 6px 9px}.tv-controls{padding:13px 10px 4px}.tv-time{font-size:16px}.tv-range-labels{font-size:11px}.tv-buttons{gap:6px}.tv-button{padding:8px 11px}.tv-open{margin-left:0}.tv-meta,.tv-status{padding-inline:0;margin-inline:10px}.tv-business{padding:17px;flex-direction:column;align-items:flex-start;gap:9px}.tv-empty{min-height:160px}}
   </style>
 </head>
 <body>
 <a class="skip" href="#top">Към съдържанието</a>
 <header><div class="wrap nav">
   <a class="brand" href="#top" aria-label="Meteomaps.bg – начало"><span class="mark" aria-hidden="true">M</span><span><span class="brand-name">Meteomaps.bg</span><span class="brand-sub">HIGH-RESOLUTION WEATHER INTELLIGENCE</span></span></a>
-  <nav class="nav-links" aria-label="Основна навигация"><a href="#case-study">Пример</a><a href="#products">За бизнеса</a><a href="#technology">Моделът</a><a class="btn btn-primary" href="#contact">Контакт ↗</a></nav>
+  <nav class="nav-links" aria-label="Основна навигация"><a href="#temperature">Температура</a><a href="#case-study">Пример</a><a href="#products">За бизнеса</a><a href="#technology">Моделът</a><a class="btn btn-primary" href="#contact">Контакт ↗</a></nav>
 </div></header>
 <main id="top" class="wrap">
   <section class="hero" aria-labelledby="hero-title">
@@ -50,6 +66,25 @@
       <div class="spec-row"><div class="spec"><strong>50</strong><span>Вертикални нива</span></div><div class="spec"><strong>80 716</strong><span>Изчислителни клетки</span></div></div>
       <div class="spec-foot"><i aria-hidden="true"></i> България и съседни райони</div>
     </aside>
+  </section>
+  <section class="temperature-viewer" id="temperature" aria-labelledby="temperature-title">
+    <div class="tv-head"><div><div class="case-label">ICON-HD 2.46 km / Публична прогноза</div><h2 id="temperature-title">Температура на 2 м</h2><p>Разгледайте всички налични прогнозни часове от последната публикувана симулация.</p></div><span class="tv-badge">Свободен достъп</span></div>
+    <div class="tv-panel">
+      <div class="tv-stage" id="tv-stage">
+        <div class="tv-empty" id="tv-empty" role="status"><strong id="tv-empty-title">Зареждане на прогнозата…</strong><span id="tv-empty-text">Моля, изчакайте.</span></div>
+        <a id="tv-image-link" target="_blank" rel="noopener" aria-label="Отвори температурната карта в пълен размер" hidden></a>
+      </div>
+      <div class="tv-controls" id="tv-controls" hidden>
+        <div class="tv-time-row"><span class="tv-time" id="tv-valid" aria-live="polite"></span><span class="tv-count" id="tv-count"></span></div>
+        <input id="tv-range" type="range" min="0" max="0" step="1" value="0" aria-label="Прогнозен час">
+        <div class="tv-range-labels"><span id="tv-first"></span><span id="tv-last"></span></div>
+        <div class="tv-buttons"><button type="button" class="tv-button" id="tv-prev" aria-label="Предишен прогнозен час">‹ Назад</button><button type="button" class="tv-button tv-play" id="tv-play" aria-label="Пусни анимацията" aria-pressed="false">▶ Анимация</button><button type="button" class="tv-button" id="tv-next" aria-label="Следващ прогнозен час">Напред ›</button><a id="tv-open" class="tv-open" target="_blank" rel="noopener" hidden>Пълен размер ↗</a></div>
+      </div>
+      <p class="tv-status" id="tv-status" role="status"></p>
+      <p class="tv-meta" id="tv-meta" hidden></p>
+      <noscript><p class="tv-meta">За разглеждане на температурните карти е необходим JavaScript.</p></noscript>
+    </div>
+    <div class="tv-business"><p>За достъп до останалите прогнозни параметри и моделни данни за конкретни географски точки или населени места, свържете се с нас.</p><a href="#contact">Бизнес запитвания ↗</a></div>
   </section>
   <section id="case-study" class="case" aria-labelledby="case-title">
     <div class="case-head"><div><div class="case-label">Избран прогнозен пример / 01</div><h2 id="case-title">Екстремни валежи край Шабла</h2><p>1–5 ноември 2026 г. · Североизточна България</p></div><div class="case-number"><strong>≈300</strong><span>л/м² локално, по данни от района</span></div></div>
@@ -126,6 +161,127 @@
   }
 
   loadLatestYouTubeVideo();
+</script>
+<script>
+  // Public product contract: forecast/t2m/manifest.json, PNG files in forecast/t2m/<run_id>/.
+  // A new publication must have a new published_at timestamp and a complete frame list.
+  (() => {
+    const el = id => document.getElementById(id);
+    const base = new URL('forecast/t2m/', document.baseURI);
+    const range = el('tv-range'), prev = el('tv-prev'), next = el('tv-next'), play = el('tv-play');
+    const imageLink = el('tv-image-link'), openLink = el('tv-open'), controls = el('tv-controls');
+    const status = el('tv-status'), empty = el('tv-empty');
+    const full = new Intl.DateTimeFormat('bg-BG', {timeZone:'Europe/Sofia', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+    const short = new Intl.DateTimeFormat('bg-BG', {timeZone:'Europe/Sofia', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+    const isoDate = value => {
+      if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) throw new Error('Invalid timestamp');
+      const date = new Date(value);
+      if (!Number.isFinite(date.getTime())) throw new Error('Invalid date');
+      return date;
+    };
+    let frames = [], runDirectory = null, version = '', index = 0, shown = -1, request = 0, timer = null, playing = false;
+    function emptyState(title, text) {
+      el('tv-empty-title').textContent = title;
+      el('tv-empty-text').textContent = text;
+      empty.hidden = false;
+    }
+    function stop() {
+      playing = false; clearTimeout(timer); timer = null;
+      play.textContent = '▶ Анимация'; play.setAttribute('aria-pressed','false'); play.setAttribute('aria-label','Пусни анимацията');
+    }
+    function syncControls() {
+      range.value = String(index);
+      range.setAttribute('aria-valuetext', full.format(frames[index].date));
+      prev.disabled = index === 0; next.disabled = index === frames.length - 1;
+      play.disabled = frames.length < 2; range.disabled = frames.length < 2;
+      if (shown === -1) el('tv-count').textContent = `${index + 1} / ${frames.length}`;
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (playing) timer = setTimeout(() => show((index + 1) % frames.length), 800);
+    }
+    async function show(i) {
+      if (!frames.length) return;
+      clearTimeout(timer);
+      index = Math.max(0, Math.min(frames.length - 1, i));
+      syncControls();
+      const token = ++request, frame = frames[index];
+      const url = new URL(frame.file, runDirectory); url.searchParams.set('v', version);
+      status.textContent = 'Зареждане на картата…';
+      if (shown === -1) {
+        el('tv-valid').textContent = full.format(frame.date);
+        emptyState('Зареждане на картата…', full.format(frame.date));
+      }
+      try {
+        const img = new Image();
+        img.alt = 'Температура на 2 м – ' + full.format(frame.date);
+        img.decoding = 'async';
+        await new Promise((resolve,reject) => {
+          img.onload = resolve; img.onerror = reject; img.src = url.href;
+        });
+        if (token !== request) return;
+        imageLink.replaceChildren(img);
+        imageLink.href = url.href; openLink.href = url.href;
+        shown = index; empty.hidden = true; imageLink.hidden = false; openLink.hidden = false;
+        el('tv-valid').textContent = full.format(frame.date);
+        el('tv-count').textContent = `${index + 1} / ${frames.length}`;
+        status.textContent = '';
+        schedule();
+      } catch (error) {
+        if (token !== request) return;
+        stop();
+        if (shown >= 0) {
+          index = shown; syncControls();
+          status.textContent = 'Избраната карта временно не е налична: ' + full.format(frame.date) + '.';
+        } else {
+          emptyState('Картата временно не е налична.', 'Изберете друг прогнозен час или презаредете страницата.');
+          status.textContent = '';
+        }
+      }
+    }
+    function manual(i) { stop(); show(i); }
+    prev.addEventListener('click', () => manual(index - 1));
+    next.addEventListener('click', () => manual(index + 1));
+    range.addEventListener('input', () => manual(Number(range.value)));
+    play.addEventListener('click', () => {
+      if (playing) { stop(); return; }
+      if (frames.length < 2) return;
+      playing = true; play.textContent = 'Ⅱ Пауза'; play.setAttribute('aria-pressed','true'); play.setAttribute('aria-label','Спри анимацията');
+      if (shown !== index) show(index); else show((index + 1) % frames.length);
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    async function init() {
+      try {
+        const url = new URL('manifest.json', base); url.searchParams.set('_', String(Date.now()));
+        const response = await fetch(url.href, {cache:'no-store', headers:{Accept:'application/json'}});
+        if (!response.ok) throw new Error('Manifest unavailable');
+        const data = await response.json();
+        if (!Array.isArray(data.frames) || !data.frames.length) throw new Error('No frames');
+        const published = isoDate(data.published_at); version = published.toISOString();
+        if (typeof data.run_id !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(data.run_id)) throw new Error('Invalid run ID');
+        runDirectory = new URL(data.run_id + '/', base);
+        const parsed = data.frames.map(frame => {
+          if (typeof frame.file !== 'string' || !/^icon_bg_t2m_\d+h\.png$/.test(frame.file)) throw new Error('Invalid temperature file');
+          return {file:frame.file, date:isoDate(frame.valid_at)};
+        }).sort((a,b) => a.date - b.date);
+        if (new Set(parsed.map(f=>f.file)).size !== parsed.length || new Set(parsed.map(f=>f.date.getTime())).size !== parsed.length) throw new Error('Duplicate frame');
+        frames = parsed;
+        range.max = String(frames.length - 1);
+        el('tv-first').textContent = short.format(frames[0].date);
+        el('tv-last').textContent = short.format(frames[frames.length - 1].date);
+        const expired = frames[frames.length - 1].date.getTime() < Date.now();
+        el('tv-meta').textContent = 'Публикувана: ' + full.format(published) + ' · Българско местно време.' + (expired ? ' Прогнозният период е изтекъл – показва се последната налична прогноза.' : '');
+        el('tv-meta').hidden = false;
+        controls.hidden = false;
+        const firstFuture = frames.findIndex(frame => frame.date.getTime() >= Date.now());
+        await show(firstFuture === -1 ? frames.length - 1 : firstFuture);
+      } catch (error) {
+        controls.hidden = true;
+        emptyState('Все още няма налична температурна прогноза.', 'Картите ще се появят след публикуване на прогнозни данни.');
+      }
+    }
+    init();
+  })();
 </script>
 </body>
 </html>
