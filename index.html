@@ -77,21 +77,43 @@
     .example-banner span{font-size:clamp(14px,1.5vw,17px);font-weight:680;line-height:1.4}
     .case .case-label{font-size:14px;letter-spacing:.075em}
     @media(max-width:650px){.example-banner{padding:14px 18px;align-items:flex-start;flex-direction:column}.offer.wrf .offer-price strong{font-size:39px}}
+
+    /* High-resolution benefits: homepage entry point */
+    .benefit-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:17px 19px;border:1px solid #65d9ee;border-radius:10px;background:linear-gradient(120deg,#65d9ee,#a5edf6);color:#08202c;box-shadow:0 6px 24px #65d9ee20;transition:background .18s,transform .18s}
+    .benefit-cta:hover{background:#b4f1fb;transform:translateY(-2px)}.benefit-cta strong{display:block;font-size:clamp(17px,2vw,21px);line-height:1.2;font-weight:820;letter-spacing:-.02em}.benefit-cta small{display:block;font-size:13px;font-weight:600;margin-top:6px;line-height:1.4}.benefit-cta b{font-size:27px;line-height:1;flex:none}.nav-links .benefit-nav{color:var(--accent);font-weight:780}.nav-links{flex-wrap:wrap;justify-content:flex-end}
+    @media(max-width:650px){.benefit-cta{padding:15px}.nav-links{justify-content:space-between}}
+    @media(prefers-reduced-motion:reduce){.benefit-cta{transition:none}.benefit-cta:hover{transform:none}}
+
+    /* Model titles: bright premium WRF, distinct cool-blue ICON. */
+    .hero h1.dual-title .title-wrf,.hero h1.dual-title .title-icon{font-size:1em;line-height:1.08;letter-spacing:inherit;text-shadow:none;white-space:nowrap}
+    .hero h1.dual-title .title-wrf{margin-top:0;color:#e4fcff}
+    .hero h1.dual-title .title-icon{margin-top:10px;color:#a8cdfb}
+    .hero h1.dual-title .title-wrf strong,.hero h1.dual-title .title-icon strong{font-weight:inherit;white-space:nowrap}
+    .hero h1.dual-title .title-wrf strong{color:#69e8f7;text-shadow:0 0 25px rgba(89,220,241,.23)}
+    .hero h1.dual-title .title-icon strong{color:#bcd8ff}
+    @supports ((-webkit-background-clip:text) or (background-clip:text)){
+      .hero h1.dual-title .title-wrf{background:linear-gradient(180deg,#ffffff 8%,#ccf6ff 50%,#80d9ee 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+      .hero h1.dual-title .title-wrf strong{-webkit-text-fill-color:#63e4f4}
+      .hero h1.dual-title .title-icon{background:linear-gradient(180deg,#d9eaff 0%,#a5c9f8 55%,#86b4e8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+      .hero h1.dual-title .title-icon strong{-webkit-text-fill-color:#bcd8ff}
+    }
+    @media(forced-colors:active){.hero h1.dual-title .title-wrf,.hero h1.dual-title .title-icon,.hero h1.dual-title strong{background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;text-shadow:none!important}}
   </style>
 </head>
 <body>
 <a class="skip" href="#top">Към съдържанието</a>
 <header><div class="wrap nav">
   <a class="brand" href="#top" aria-label="Meteomaps.bg – начало"><span class="mark" aria-hidden="true">M</span><span><span class="brand-name">Meteomaps.bg</span><span class="brand-sub">HIGH-RESOLUTION WEATHER INTELLIGENCE</span></span></a>
-  <nav class="nav-links" aria-label="Основна навигация"><a href="#pricing">Модели и цени</a><a href="#temperature">Температура</a><a href="#case-study">Примери</a><a href="#products">За бизнеса</a><a class="btn btn-primary" href="#contact">Контакт ↗</a></nav>
+  <nav class="nav-links" aria-label="Основна навигация"><a href="#pricing">Модели и цени</a><a class="benefit-nav" href="benefits.html">Предимства</a><a href="#temperature">Температура</a><a href="#case-study">Примери</a><a href="#products">За бизнеса</a><a class="btn btn-primary" href="#contact">Контакт ↗</a></nav>
 </div></header>
 <main id="top" class="wrap">
   <section class="hero" aria-labelledby="hero-title">
     <div><div class="eyebrow">Високорезолюционно атмосферно моделиране</div>
-      <h1 id="hero-title" class="dual-title">WRF-ICON 1 km<span>ICON-HD 2.46 km</span></h1>
+      <h1 id="hero-title" class="dual-title"><span class="title-wrf">WRF-ICON <strong>1 km</strong></span><span class="title-icon">ICON-HD <strong>2.46 km</strong></span></h1>
       <h2>Времето в детайли. Прогнозни решения за бизнеса.</h2>
       <p>Два регионални числени модела за детайлно прогнозиране на метеорологичните процеси над България. От локални интензивни валежи до сложни зимни обстановки.</p>
       <div class="actions"><a class="btn btn-primary" href="#contact">Заявете бизнес оферта ↗</a><a class="btn btn-secondary" href="#case-study">Вижте примери ↓</a></div>
+      <a class="benefit-cta" href="benefits.html"><span><strong>Повече детайли. Повече възможности.</strong><small>Вижте предимствата на WRF-ICON 1 km и ICON-HD 2.46 km за вашия бизнес.</small></span><b aria-hidden="true">→</b></a>
     </div>
     <aside class="specs offer-panel" id="pricing" aria-labelledby="pricing-title">
       <h2 class="specs-heading" id="pricing-title">Модели и стартови цени</h2>
